@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(0deg, #FBF8F3, #FBF8F3), #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+/* ── Wrapper ── */
+.auth-wrapper {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* ── Logo ── */
+.auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    justify-content: center;
+}
+
+.auth-logo .logo-dot {
+    width: 40px;
+    height: 40px;
+    background: #AE3115;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.auth-logo .logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-logo .logo-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    color: #001428;
+}
+
+.auth-logo .logo-sub {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #43474D;
+    opacity: 0.7;
+}
+
+/* ── Card ── */
+.auth-card {
+    background: #FFFFFF;
+    border: 1px solid #C3C6CE;
+    border-radius: 12px;
+    box-shadow: 0px 4px 20px rgba(15, 41, 66, 0.05);
+    padding: 40px;
+}
+
+/* ── Card Header ── */
+.auth-card-header {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(195, 198, 206, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.auth-card-header .header-icon {
+    width: 16px;
+    height: 16px;
+    background: #FF5722;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.auth-card-header h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    color: #0B1C30;
+}
+
+/* ── Form Group ── */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #43474D;
+    margin-bottom: 6px;
+    padding-left: 4px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    color: #0B1C30;
+    background: #F8F9FF;
+    border: 1px solid #C3C6CE;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    height: 50px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #AE3115;
+    box-shadow: 0 0 0 3px rgba(174, 49, 21, 0.08);
+}
+
+.form-group input.is-error {
+    border-color: #BA1A1A;
+    background: #FFF8F7;
+}
+
+.form-group input::placeholder {
+    color: #6B7280;
+    font-size: 14px;
+}
+
+/* ── Form Row (2 kolom) ── */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* ── Tipe Keanggotaan (radio) ── */
+.radio-group-wrapper {
+    background: #F8F9FF;
+    border: 1px solid rgba(195, 198, 206, 0.4);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+}
+
+.radio-group-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    color: #43474D;
+    margin-bottom: 12px;
+    padding-left: 4px;
+    display: block;
+}
+
+.radio-group {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.radio-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.radio-item input[type="radio"] {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #C3C6CE;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    position: relative;
+    flex-shrink: 0;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+}
+
+.radio-item input[type="radio"]:checked {
+    border-color: #AE3115;
+}
+
+.radio-item input[type="radio"]::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: #AE3115;
+    border-radius: 50%;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.radio-item input[type="radio"]:checked::after {
+    opacity: 1;
+}
+
+.radio-item span {
+    font-size: 16px;
+    color: #0B1C30;
+}
+
+.radio-item input[type="radio"]:checked + span {
+    font-weight: 600;
+    color: #AE3115;
+}
+
+/* ── Remember me ── */
+.remember-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.remember-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #AE3115;
+    cursor: pointer;
+}
+
+.remember-row label {
+    font-size: 14px;
+    color: #43474D;
+    cursor: pointer;
+}
+
+/* ── Alert Error ── */
+.alert-error {
+    background: #FFF8F7;
+    border: 1px solid rgba(186, 26, 26, 0.2);
+    color: #BA1A1A;
+    font-size: 13px;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.alert-error ul {
+    padding-left: 1rem;
+    margin: 0;
+}
+
+/* ── Tombol Submit ── */
+.btn-submit {
+    width: 100%;
+    padding: 12px 64px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #FFFFFF;
+    background: #001428;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.1), 0px 4px 6px -4px rgba(0,0,0,0.1);
+    transition: background 0.15s, transform 0.1s;
+    height: 52px;
+}
+
+.btn-submit:hover {
+    background: #0F2942;
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* ── Divider ── */
+.form-divider {
+    height: 1px;
+    background: rgba(195, 198, 206, 0.3);
+    margin: 24px 0;
+}
+
+/* ── Footer link ── */
+.auth-footer {
+    text-align: center;
+    font-size: 13px;
+    color: #43474D;
+    margin-top: 20px;
+}
+
+.auth-footer a {
+    color: #AE3115;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ── Section title (untuk register multi-section) ── */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(195, 198, 206, 0.2);
+    margin-bottom: 20px;
+    margin-top: 8px;
+}
+
+.section-title .section-icon {
+    width: 14px;
+    height: 14px;
+    background: #AE3115;
+    border-radius: 2px;
+    flex-shrink: 0;
+}
+
+.section-title h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #0B1C30;
+}
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+    .auth-card {
+        padding: 24px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .radio-group {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
